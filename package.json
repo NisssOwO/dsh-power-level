@@ -1,0 +1,18 @@
+{
+  "name": "power-level-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "plugins/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=plugins/dsh-power-level",
+    "build:dsh": "npm run build --workspace=plugins/dsh-power-level",
+    "test": "node --test packages/core/test/*.test.mjs plugins/dsh-power-level/test/*.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-power-level
+      name: dsh-power-level
+      config: {}
