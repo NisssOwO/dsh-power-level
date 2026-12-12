@@ -8,7 +8,7 @@ const pkg = JSON.parse(await fs.readFile(path.join(root, "package.json"), "utf8"
 
 const result = await build({
   absWorkingDir: root,
-  entryPoints: ["src/entry.js"],
+  entryPoints: ["src/dsh/entry.js"],
   bundle: true,
   write: false,
   platform: "browser",
@@ -16,7 +16,7 @@ const result = await build({
   target: "es2022",
   external: ["react", "react-dom"],
   alias: {
-    "@power-level/core": path.resolve(root, "../../packages/core/src/index.js"),
+    "@power-level/core": path.resolve(root, "src/core/index.js"),
   },
   treeShaking: true,
   legalComments: "inline",

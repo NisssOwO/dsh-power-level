@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { PowerFSM, PowerLevelEngine, Speedometer, estimateTokens, deriveHarmonyPalette, hexToHsl } from "../src/index.js";
+import { PowerFSM, PowerLevelEngine, Speedometer, estimateTokens, deriveHarmonyPalette, hexToHsl } from "../src/core/index.js";
 
 test("estimateTokens differentiates CJK and Latin text", () => {
   const cjk = estimateTokens(10, "你好世界测试一下中文");

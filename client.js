@@ -31,7 +31,7 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 ));
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-// src/entry.js
+// src/dsh/entry.js
 var entry_exports = {};
 __export(entry_exports, {
   apply: () => apply,
@@ -41,7 +41,7 @@ __export(entry_exports, {
 module.exports = __toCommonJS(entry_exports);
 var React2 = __toESM(require("react"), 1);
 
-// ../../packages/core/src/speedometer.js
+// src/core/speedometer.js
 function estimateTokens(chars, sampleText) {
   if (chars <= 0) return 0;
   if (!sampleText) {
@@ -151,7 +151,7 @@ var Speedometer = class {
   }
 };
 
-// ../../packages/core/src/colors.js
+// src/core/colors.js
 var COLOR_PRESETS = Object.freeze({
   colab: {
     id: "colab",
@@ -372,7 +372,7 @@ function resolveModeColors(mode, config = {}) {
   return deriveHarmonyPalette(primaryHex, harmony);
 }
 
-// ../../packages/core/src/power-fsm.js
+// src/core/power-fsm.js
 var POWER_PRESETS = Object.freeze({
   off: {
     id: "off",
@@ -664,7 +664,7 @@ var PowerFSM = class {
   }
 };
 
-// ../../packages/core/src/particles.js
+// src/core/particles.js
 var MAX_PARTICLES = 320;
 var ParticleOverlay = class {
   /**
@@ -908,7 +908,7 @@ var ParticleOverlay = class {
   }
 };
 
-// ../../packages/core/src/shake.js
+// src/core/shake.js
 var SPRING_STEPS = [1, -0.68, 0.36, -0.16, 0];
 var ShakeController = class {
   /**
@@ -973,7 +973,7 @@ var ShakeController = class {
   }
 };
 
-// ../../packages/core/src/sound.js
+// src/core/sound.js
 var SoundSynth = class {
   /**
    * @param {{ enabled?: boolean, volume?: number }} [options]
@@ -1065,7 +1065,7 @@ var SoundSynth = class {
   }
 };
 
-// ../../packages/core/src/hud.js
+// src/core/hud.js
 var HUD_STYLE_ID = "power-level-hud-style-v5";
 var RAINBOW_GRADIENT = "linear-gradient(90deg, #38bdf8, #c084fc, #f472b6, #facc15, #4ade80)";
 var HUD_CSS = `
@@ -1864,7 +1864,7 @@ var PowerHud = class {
   }
 };
 
-// ../../packages/core/src/index.js
+// src/core/index.js
 var DEFAULT_CONFIG = Object.freeze({
   enabled: true,
   preset: "some",
@@ -2159,7 +2159,7 @@ var PowerLevelEngine = class {
   }
 };
 
-// src/ai-observer.js
+// src/dsh/ai-observer.js
 var IGNORED_TAGS = /* @__PURE__ */ new Set([
   "SCRIPT",
   "STYLE",
@@ -2463,7 +2463,7 @@ var AiStreamObserver = class {
   }
 };
 
-// src/human-observer.js
+// src/dsh/human-observer.js
 var IGNORED_KEYS = /* @__PURE__ */ new Set([
   "Shift",
   "Control",
@@ -2783,7 +2783,7 @@ var HumanInputObserver = class {
   }
 };
 
-// src/session-gate.js
+// src/dsh/session-gate.js
 var ACTIVE_STATUS_RE = /^(running|streaming|generating|thinking|working|busy|pending|in[_-]?progress|responding|active|executing)$/i;
 var IDLE_STATUS_RE = /^(idle|ready|completed|complete|stopped|done|finished|error|failed|aborted|cancelled|canceled|paused|waiting)$/i;
 function classifySessionState(sess) {
@@ -2890,7 +2890,7 @@ var SessionGate = class {
   }
 };
 
-// src/settings-view.js
+// src/dsh/settings-view.js
 var React = __toESM(require("react"), 1);
 var h = React.createElement;
 var RAINBOW_GRADIENT2 = "linear-gradient(90deg, #38bdf8, #c084fc, #f472b6, #facc15, #4ade80)";
@@ -3328,7 +3328,7 @@ function PowerSettingsView({ engine, view }) {
   );
 }
 
-// src/entry.js
+// src/dsh/entry.js
 var h2 = React2.createElement;
 var name = "dsh-power-level";
 var inject = ["slots"];

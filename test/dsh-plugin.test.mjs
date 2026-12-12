@@ -4,9 +4,9 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
-import { isIgnoredNode, StreamingCadenceGate } from "../src/ai-observer.js";
-import { isTypingKeydown, hasEditableText } from "../src/human-observer.js";
-import { classifySessionState, SessionGate } from "../src/session-gate.js";
+import { isIgnoredNode, StreamingCadenceGate } from "../src/dsh/ai-observer.js";
+import { isTypingKeydown, hasEditableText } from "../src/dsh/human-observer.js";
+import { classifySessionState, SessionGate } from "../src/dsh/session-gate.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
