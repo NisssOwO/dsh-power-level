@@ -1,0 +1,55 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build and test
+        run: |
+          npm run build
+          npm test
+
+      - name: Pack plugin tarball
+        run: npm pack --ignore-scripts
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [[ "$TAG" != v* ]]; then
+            TAG="v$(node -p "require('./package.json').version")"
+          fi
+          TGZ=$(ls dsh-power-level-*.tgz | head -n 1)
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$TGZ" --clobber
+          else
+            gh release create "$TAG" "$TGZ" \
+              --title "$TAG" \
+              --notes "Colab-style Power Level plugin for DeepSeek Harness (\`dsh-power-level\`).
+
+          Install directly from this release tarball:
+          \`\`\`bash
+          dsh plugin --profile desktop add https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/${TGZ}
+          \`\`\`"
+          fi
