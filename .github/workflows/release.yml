@@ -20,6 +20,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          registry-url: "https://registry.npmjs.org/"
 
       - name: Install dependencies
         run: npm install --no-audit --no-fund
@@ -53,3 +54,13 @@ jobs:
           dsh plugin --profile desktop add https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/${TGZ}
           \`\`\`"
           fi
+
+      - name: Publish to npm
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "${NODE_AUTH_TOKEN}" ]; then
+            echo "NPM_TOKEN secret is not set; skipping npm publish."
+            exit 0
+          fi
+          npm publish --access public --registry=https://registry.npmjs.org/
